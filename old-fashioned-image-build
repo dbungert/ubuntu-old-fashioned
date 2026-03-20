@@ -20,6 +20,7 @@ REPO_SNAPSHOT=""
 SNAP_COHORT=""
 EXTRA_PPA=""
 DEBUG=""
+OLD_FASHIONED_BUILD_CACHE="/tmp/old-fashioned-builder"
 
 while :; do
     case "$1" in
@@ -117,6 +118,11 @@ while :; do
             SNAP_COHORT="--cohort-key $2"
             shift
             ;;
+	--build-cache)
+            # specify a directory for the build cache.  Useful to make
+            # persistent across reboots.
+            OLD_FASHIONED_BUILD_CACHE="$2"
+	    ;;
         -?*)
             echo "WARNING: Unknown option or argument ignored: $1"
             exit 1
@@ -163,7 +169,6 @@ fi
 
 set -xe
 
-OLD_FASHIONED_BUILD_CACHE="/tmp/old-fashioned-builder"
 UAT_CHECKOUT="$OLD_FASHIONED_BUILD_CACHE/uat"
 CHROOT_ARCHIVE_NAME="chroot-ubuntu-$SERIES-${ARCH}.tar.bz"
 CHROOT_ARCHIVE="${CHROOT_ARCHIVE:-$OLD_FASHIONED_BUILD_CACHE/$CHROOT_ARCHIVE_NAME}"
